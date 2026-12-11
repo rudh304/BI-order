@@ -1,5 +1,5 @@
 // localStorage داخل try/catch: الموقع يعمل بدونه
-const PREFIX = 'bi-order:'
+export const PREFIX = 'bi-order:'
 
 export function load<T>(key: string, fallback: T): T {
   try {

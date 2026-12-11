@@ -2,23 +2,10 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Topbar } from '../components/Topbar'
 import { Inline } from '../components/Inline'
+import { Cup } from '../components/Cup'
 import { story } from '../story/data'
 import { CLOSING, isUnlocked, nextStation } from '../story/journey'
 import { useKitchen } from '../kitchen/store'
-
-// فنجان ببخار خفيف؛ الحركة تتوقف مع تقليل الحركة
-function Cup() {
-  return (
-    <svg className="cup" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-      <path className="steam s1" d="M24 20c-3-4 3-6 0-10" />
-      <path className="steam s2" d="M32 20c-3-4 3-6 0-10" />
-      <path className="steam s3" d="M40 20c-3-4 3-6 0-10" />
-      <path className="cup-body" d="M14 26h36v10a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16z" />
-      <path className="cup-handle" d="M50 30h3a6 6 0 0 1 0 12h-4" />
-      <path className="cup-plate" d="M10 56h44" />
-    </svg>
-  )
-}
 
 function status(n: number, passed: number[]) {
   if (n === CLOSING)

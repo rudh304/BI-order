@@ -36,10 +36,19 @@ export interface MapRow {
   color: string
 }
 
+export interface Footer {
+  verse: [string, string]
+  poet: string
+  name: string
+  x: string
+  linkedin: string
+}
+
 export interface Story {
   opening: string[]
   stations: Station[]
   closing: Closing
   map: MapRow[]
   mapNote: string
+  footer: Footer
 }

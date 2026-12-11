@@ -5,6 +5,7 @@ import { allAnswerable, cards, cases, items, traps } from '../../kitchen/data'
 import { dayNumber, dueIds } from '../../kitchen/engine'
 import { useKitchen } from '../../kitchen/store'
 import { labs } from '../../labs/registry'
+import { ResetProgress } from '../../components/ResetProgress'
 
 export function KitchenHub() {
   const { deck, results } = useKitchen()
@@ -15,7 +16,7 @@ export function KitchenHub() {
   }, [])
 
   const corners = [
-    { to: '/kitchen/mixed', name: 'اختبار مخلوط', note: `10 أو 20 سؤالًا مخلوطة بين الفصول، مع فلتر الفصول والمستوى · ${items.length} سؤالًا في البنك` },
+    { to: '/kitchen/mixed', name: 'اختبار مخلوط', note: `10 أو 20 أو 40 سؤالًا مخلوطة بين الفصول، مع فلتر الفصول والمستوى · ${items.length} سؤالًا في البنك` },
     { to: '/kitchen/traps', name: 'لا تخلطي', note: `${traps.length} فخًا من المحتوى، وتحت كل قسم أسئلة صِلي وصواب/خطأ` },
     { to: '/kitchen/cases', name: 'قضايا المقهى', note: `${cases.length} قضايا، كل واحدة تجمع فصولًا مختلفة` },
     {
@@ -38,6 +39,9 @@ export function KitchenHub() {
           <p className="muted">غرفة التدريب. مفتوحة دائمًا لكل الفصول.</p>
         </header>
         <ProgressLine results={results} />
+        <div className="reset-row">
+          <ResetProgress />
+        </div>
         <ul className="corners" role="list">
           {corners.map((c) => (
             <li key={c.to}>

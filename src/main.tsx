@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Home } from './pages/Home'
 import { RouteFocus } from './components/RouteFocus'
+import { SiteFooter } from './components/SiteFooter'
 import { StationPage } from './pages/StationPage'
 import { ManagerIndex } from './pages/ManagerIndex'
 import { ChapterPage } from './pages/ChapterPage'
@@ -43,6 +44,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/kitchen/labs/:id" element={<LabPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <SiteFooter />
     </BrowserRouter>
   </StrictMode>,
 )

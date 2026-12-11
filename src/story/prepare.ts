@@ -1,6 +1,6 @@
 // تحليل STORY.md وخريطة الرحلة من DESIGN.md وقت البناء. يفشل عند أي سطر أداة يشير لقسم غير موجود.
 import type { Chapter } from '../content/types'
-import type { Closing, MapRow, Segment, Station, Story, ToolRef } from './types'
+import type { Closing, Footer, MapRow, Segment, Station, Story, ToolRef } from './types'
 
 const REF_GROUP = /\((\d\.\d+(?:،\s*\d\.\d+)*)\)/g
 
@@ -76,6 +76,7 @@ export function parseStory(md: string, design: string, chapters: Chapter[]): Sto
     stations,
     closing,
     ...parseMap(design),
+    footer: parseFooter(design),
   }
 }
 
@@ -98,4 +99,21 @@ export function parseMap(design: string): { map: MapRow[]; mapNote: string } {
   }
   if (map.length !== 7) throw new Error(`DESIGN.md: خريطة الرحلة فيها ${map.length} صفوف بدل 7`)
   return { map, mapNote }
+}
+
+// «التذييل» من DESIGN.md: البيت وقائله، والاسم، ورابطا X وLinkedIn
+export function parseFooter(design: string): Footer {
+  const sec = design.replace(/\r/g, '').split('## التذييل')[1]
+  if (!sec) throw new Error('DESIGN.md: لا يوجد قسم «التذييل»')
+  const quoted = sec
+    .split('\n')
+    .filter((l) => l.startsWith('>'))
+    .map((l) => l.replace(/^>\s?/, '').trim())
+  const poet = quoted.find((l) => l.startsWith('—'))
+  const verse = quoted.filter((l) => !l.startsWith('—'))
+  const name = sec.match(/و«([^»]+)»/)?.[1]
+  const x = sec.match(/X \((https:\/\/x\.com\/[^)\s]+)\)/)?.[1]
+  const linkedin = sec.match(/LinkedIn \((https:\/\/www\.linkedin\.com\/[^)\s]+)\)/)?.[1]
+  if (verse.length !== 2 || !poet || !name || !x || !linkedin) throw new Error('DESIGN.md: «التذييل» ناقص (البيت، القائل، الاسم، الرابطان)')
+  return { verse: verse as [string, string], poet: poet.replace(/^—\s*/, ''), name, x, linkedin }
 }

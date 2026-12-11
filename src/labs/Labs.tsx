@@ -387,7 +387,9 @@ export function LpLab() {
       <div className="chips" role="group" aria-label="النقاط">
         {lp.points.map((q) => (
           <button key={q.name} type="button" className="chip" aria-pressed={sel === q.name} onClick={() => setSel(q.name)}>
-            {q.name}({q.x1}، {q.x2})
+            <bdi dir="ltr">
+              {q.name}({q.x1},{q.x2})
+            </bdi>
           </button>
         ))}
       </div>
