@@ -1,0 +1,329 @@
+/* الرحلة: الرئيسية والمحطات. نفس «الملمس»: بلا بطاقات ولا إطارات ولا فقاعات حوار */
+
+/* ---------- الرئيسية ---------- */
+.home-head {
+  margin-bottom: 1.25rem;
+}
+.brand-h {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin: 0.25rem 0 0;
+  line-height: 1.4;
+}
+.home-head .muted {
+  margin: 0;
+}
+.cup {
+  display: block;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cup .steam {
+  stroke: var(--muted);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cup .steam {
+    animation: steam 3.2s ease-in-out infinite;
+  }
+  .cup .s2 {
+    animation-delay: 0.8s;
+  }
+  .cup .s3 {
+    animation-delay: 1.6s;
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  40% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.opening p {
+  margin: 0.4rem 0;
+  font-size: 1.05rem;
+}
+
+.map-h {
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+}
+
+/* المحطات: قائمة بأرقام ونقطة لون وخط عمودي رفيع يصلها */
+.journey {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.journey::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  width: 1px;
+  background: var(--line-strong);
+}
+.stop {
+  position: relative;
+}
+.kind-closing {
+  --kind: var(--muted);
+}
+.stop-link {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 0.6rem 0;
+  color: var(--text);
+  text-decoration: none;
+}
+a.stop-link:hover .stop-title {
+  color: var(--accent);
+}
+.stop-dot {
+  position: relative;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--kind);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.stop.is-locked .stop-dot,
+.stop.is-soon .stop-dot {
+  background: var(--bg);
+  color: var(--kind);
+  box-shadow: inset 0 0 0 2px var(--kind);
+}
+.stop-body {
+  display: flex;
+  flex-direction: column;
+}
+.stop-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.stop.is-locked .stop-title {
+  color: var(--muted);
+}
+.stop-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.stop-status {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.stop-status.is-passed {
+  color: var(--ok);
+}
+.stop-status.is-open {
+  color: var(--accent);
+}
+.map-note {
+  color: var(--muted);
+  margin-top: 0.75rem;
+}
+
+/* ---------- المحطة ---------- */
+.station-head h1 {
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin: 0.2rem 0 0.75rem;
+  line-height: 1.4;
+}
+
+/* خطوات المحطة: سطر واحد دائمًا. الأسماء تُختصر على الشاشة الضيقة، وإن ضاق أكثر يمر الشريط وحده أفقيًا */
+.steps-wrap {
+  margin: 0 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.steps-wrap::-webkit-scrollbar {
+  display: none;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0 0.15rem;
+  width: max-content;
+  min-width: 100%;
+}
+.steps li {
+  flex: none;
+}
+.step-short {
+  display: none;
+}
+/* على الشاشة الضيقة: الخطوة الحالية برقمها واسمها المختصر، والبقية بأرقامها فقط (والاسم الكامل في aria-label) */
+@media (max-width: 520px) {
+  .step-full {
+    display: none;
+  }
+  .steps a.active .step-short {
+    display: inline;
+  }
+  .steps a:not(.active) {
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+.steps a {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0 0.3rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.steps a.active {
+  color: var(--text);
+  border-bottom-color: var(--kind);
+}
+.step-n {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.steps a.active .step-n {
+  background: var(--kind);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+.step-h {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+.step-h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+/* قبل أن تقرئي */
+.pre-q {
+  margin: 1.25rem 0;
+}
+button.option.is-chosen {
+  color: var(--accent);
+}
+.pre-note {
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* المشهد: نص على الخلفية مباشرة، يفصل المقاطع خط رفيع */
+.segment {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .segment {
+    animation: fade-in 0.4s ease;
+  }
+}
+.segment-text {
+  font-size: 1.08rem;
+  margin: 0 0 0.5rem;
+}
+.tool-line {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+.tool-label {
+  color: var(--kind);
+  font-weight: 600;
+}
+/* رابط داخل السطر: الحشوة تكبّر مساحة اللمس إلى 44px، والهامش السالب يبقي النص في مكانه */
+a.tool-ref {
+  font-weight: 600;
+  color: var(--accent);
+  padding: 0.9rem 0.65rem;
+  margin: 0 -0.5rem;
+}
+
+/* فاتورة طلب سارة: الكتابة باليد، بلا صندوق */
+.invoice {
+  margin: 0.5rem 0 0.75rem;
+  padding-inline-start: 0.75rem;
+}
+.invoice p {
+  margin: 0;
+  line-height: 1.7;
+}
+.invoice p:first-child {
+  color: var(--muted);
+}
+.invoice .hand {
+  font-family: 'Playpen Sans Arabic', 'Alexandria', sans-serif;
+  line-height: 1.9;
+}
+.invoice p:not(:first-child) {
+  color: var(--hand);
+}
+
+/* اعتماد رغد */
+.gate-wrong {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gate-wrong li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+a.btn {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.4rem 1.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* الختام */
+.closing-after {
+  margin-top: 1rem;
+}

@@ -1,0 +1,380 @@
+/* المعامل: نفس «الملمس» — بلا بطاقات ولا إطارات؛ الفصل بالمسافات والخطوط الرفيعة، والأزرار وحدها لها شكل زر */
+
+.lab {
+  padding: 0.5rem 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.lab + .lab {
+  margin-top: 1rem;
+}
+.lab-h {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--kind);
+  margin: 0.5rem 0;
+}
+.lab-task {
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+.lab-note,
+.lab-quote {
+  color: var(--muted);
+}
+.lab-quote {
+  margin: 0.4rem 0;
+}
+.fb-label-inline {
+  color: var(--text);
+  font-weight: 600;
+}
+.lab-result {
+  font-size: 1.05rem;
+  margin: 0.75rem 0;
+}
+.lab-strong {
+  font-weight: 600;
+  color: var(--accent);
+}
+.lab-formula {
+  font-family: inherit;
+  text-align: left;
+  margin: 0.5rem 0;
+}
+
+/* «مثال المقهى» */
+.cafe-tag {
+  display: inline-block;
+  color: var(--hand);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 0.25rem 0;
+}
+.cafe-tag::before {
+  content: '☕ ';
+}
+
+/* «هذا اسمه في المنهج» */
+.lab-footer {
+  margin: 1.25rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.lab-footer-label {
+  color: var(--kind);
+  font-weight: 600;
+}
+.lab-footer a {
+  display: inline-block;
+  padding: 0.6rem 0;
+}
+
+/* رحلة الطلب: محطات قابلة للنقر على خط مرقم متصل */
+.lab-stops > li {
+  padding-bottom: 0.5rem;
+}
+button.stop-btn {
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: start;
+  text-decoration: underline dotted var(--line-strong);
+  text-underline-offset: 0.35em;
+}
+button.stop-btn:hover,
+button.stop-btn.is-active {
+  color: var(--accent);
+}
+
+/* الفرز: الفئات عناوين وخطوط رفيعة، لا صناديق */
+.bins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0 1.25rem;
+  margin-top: 0.75rem;
+}
+.bin {
+  border-top: 2px solid var(--kind);
+  padding: 0.25rem 0 0.5rem;
+}
+.bin.is-over {
+  background: var(--surface);
+}
+button.bin-head {
+  font: inherit;
+  font-weight: 600;
+  color: var(--kind);
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  min-height: 44px;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+}
+button.bin-head:disabled {
+  cursor: default;
+}
+.bin-cta {
+  color: var(--accent);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+.bin-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bin-items li {
+  border-bottom: 1px solid var(--line);
+}
+.bin-items li.is-ok {
+  color: var(--ok);
+}
+.bin-items li.is-bad {
+  color: var(--bad);
+}
+button.bin-item {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  text-align: start;
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  cursor: pointer;
+  line-height: 1.6;
+}
+button.bin-item:disabled {
+  cursor: default;
+}
+.bin-correct {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.pool button.chip[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.pool button.chip[draggable='true'] {
+  cursor: grab;
+}
+
+/* جدول متسخ */
+.lab-table td,
+.lab-table th {
+  font-size: 0.9rem;
+}
+.lab-table tr.has-flaw td {
+  color: var(--text);
+}
+/* على الشاشة الضيقة: كل صف سطر واحد ملتف من أزواج «العمود: القيمة» بدل خلية في كل سطر */
+@media (max-width: 640px) {
+  .tbl.lab-table td {
+    display: inline-block;
+    width: auto;
+    margin-inline-end: 0.9rem;
+    padding: 0.1rem 0;
+  }
+  .tbl.lab-table td[data-label]:not([data-label=''])::before {
+    display: inline;
+    content: attr(data-label) ': ';
+  }
+  .tbl.lab-table tr {
+    padding: 0.4rem 0;
+  }
+}
+sup.flaw-n,
+span.flaw-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--bad);
+  color: var(--on-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-inline-start: 0.3rem;
+  vertical-align: middle;
+}
+span.flaw-n {
+  margin-inline: 0 0.3rem;
+}
+.flaws {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.flaws > li {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+}
+.lab-choice .options {
+  margin-top: 0.25rem;
+}
+
+/* سلة الزبون: الفواتير صفوف نص */
+.invoices {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0 1.25rem;
+}
+.invoices li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.invoice-n {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-inline-end: 0.4rem;
+}
+
+/* جدول القرار */
+.conds {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.5rem 0 1rem;
+}
+.cond {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.cond-label {
+  flex: 1;
+  min-width: 10rem;
+}
+.cond button.chip {
+  min-width: 44px;
+  padding: 0;
+}
+.lab-decision th.is-lit,
+.lab-decision td.is-lit {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+}
+.lab-decision tr.is-act td:first-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* البرمجة الخطية */
+.lp-plot svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  margin: 0.5rem 0;
+}
+.lp-plot .axis {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.lp-plot .tick,
+.lp-plot .axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.lp-plot .axis-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.lp-plot .ln {
+  stroke: var(--kind);
+  stroke-width: 2;
+}
+.lp-plot .ln-label {
+  fill: var(--kind);
+  font-size: 11px;
+}
+.lp-plot .region {
+  fill: var(--accent);
+  opacity: 0.16;
+}
+.lp-plot .pt {
+  cursor: pointer;
+  outline: none;
+}
+.lp-plot .pt .hit {
+  fill: transparent;
+}
+.lp-plot .pt .dotc {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.lp-plot .pt.is-sel .dotc {
+  fill: var(--text);
+}
+.lp-plot .pt:focus-visible .hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.lp-plot .pt-label {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ماذا لو */
+.stepper {
+  margin: 0.75rem 0;
+}
+.stepper label {
+  display: flex;
+  flex-direction: column;
+}
+.stepper-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.stepper input[type='range'] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--accent);
+}
+.stepper-ctl {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.stepper-val {
+  min-width: 6rem;
+  text-align: center;
+  font-weight: 600;
+}
+strong.is-ok {
+  color: var(--ok);
+}
+strong.is-bad {
+  color: var(--bad);
+}
+
+.bin-explain {
+  margin: 0 0 0.4rem;
+  padding-inline-start: 1.4rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.bin-explain a {
+  display: inline-block;
+  padding: 0.6rem 0.2rem;
+  margin: -0.6rem 0;
+}

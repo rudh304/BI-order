@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+src/data/
+# للرجوع فقط، ولا يُنشر (ملف السلايدات)
+reference/
+*.log
+.DS_Store

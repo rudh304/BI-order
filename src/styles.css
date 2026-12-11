@@ -1,0 +1,680 @@
+/* هوية «طلبٌ واحد» من DESIGN.md: مقهى بالليل، بلا بطاقات ولا إطارات */
+:root {
+  --bg: #17110d;
+  --surface: #221a15;
+  --line: #3a2e26;
+  --line-strong: #5a4838;
+  --text: #f1e8dc;
+  --muted: #bca98f;
+  --accent: #e0a458;
+  --on-accent: #2b1d16;
+  --data: #c99a6e;
+  --analysis: #8cc084;
+  --bad: #f08a7e;
+  --bad-bg: #3a1f1b;
+  --bad-text: #f7c2ba;
+  --kind: var(--data);
+  --gutter: 16px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Alexandria', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.25em;
+}
+
+strong {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.kind-data {
+  --kind: var(--data);
+}
+.kind-analysis {
+  --kind: var(--analysis);
+}
+
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.85rem;
+}
+.en {
+  text-align: left;
+}
+
+/* الأزرار وحدها لها شكل زر */
+button.chip,
+button.reveal {
+  font: inherit;
+  font-size: 0.85rem;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+button.chip[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- الصفحة ---------- */
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter) 4rem;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 56px;
+}
+.topbar-title {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- الفهرس ---------- */
+.index-head {
+  margin-bottom: 2rem;
+}
+.brand {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0;
+}
+.index-head h1 {
+  margin: 0.25rem 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+.chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+/* خط عمودي رفيع يصل الفصول */
+.chapters::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 1px;
+  background: var(--line-strong);
+}
+.chapter-entry {
+  position: relative;
+  padding: 0.5rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.chapter-entry:last-child {
+  border-bottom: 0;
+}
+.chapter-link {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  text-decoration: none;
+  color: var(--text);
+  min-height: 44px;
+  padding: 0.25rem 0;
+}
+.chapter-n {
+  position: relative;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--kind);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.chapter-names {
+  display: flex;
+  flex-direction: column;
+}
+.chapter-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.chapter-link:hover .chapter-title {
+  color: var(--accent);
+}
+.chapter-en {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.chapter-names .chapter-en {
+  text-align: right;
+}
+.chapter-sections {
+  margin-inline-start: 3rem;
+}
+.chapter-sections summary {
+  cursor: pointer;
+  color: var(--muted);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+/* ---------- فهرس الأقسام ---------- */
+.toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc a {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
+}
+.toc a:hover .toc-title {
+  color: var(--accent);
+}
+.toc-num {
+  color: var(--kind);
+  font-weight: 600;
+  flex: none;
+  min-width: 2.2rem;
+}
+.toc-title {
+  flex: 1;
+}
+.toc-l1 a {
+  font-weight: 600;
+  color: var(--muted);
+}
+.toc-l3 a {
+  padding-inline-start: 2.7rem;
+  font-size: 0.92rem;
+}
+.page-chip {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ---------- الفصل ---------- */
+.chapter-head h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0.25rem 0;
+}
+.chapter-head .chapter-en {
+  margin: 0;
+}
+.chapter-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--kind);
+  margin: 0;
+  font-weight: 600;
+}
+.kind-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--kind);
+}
+.chapter-toc {
+  margin: 1.5rem 0 2rem;
+}
+.toc-h {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+.chapter-intro {
+  color: var(--muted);
+}
+
+.sec {
+  padding-top: 1.5rem;
+  scroll-margin-top: 64px;
+}
+.sec h2,
+.sec h3 {
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+}
+.sec-l1,
+.sec-l2 {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.sec-l1 {
+  border-top: 2px solid var(--kind);
+}
+.sec h2 {
+  font-size: 1.3rem;
+}
+.sec h3 {
+  font-size: 1.1rem;
+}
+.sec-l1 h2 {
+  font-size: 1.5rem;
+  color: var(--kind);
+}
+.sec-num {
+  color: var(--kind);
+}
+.sec .page-chip {
+  margin-inline-start: 0.25rem;
+}
+
+p {
+  margin: 0.6rem 0;
+}
+
+/* قوائم */
+.list {
+  list-style: none;
+  margin: 0.6rem 0;
+  padding: 0;
+}
+.list > li {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.45rem 0;
+}
+.list .mark {
+  flex: none;
+  min-width: 0.9rem;
+  color: var(--kind);
+  font-weight: 600;
+}
+.list:not(.ordered) > li > .mark::before {
+  content: '';
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--kind);
+  vertical-align: middle;
+}
+.item-body {
+  flex: 1;
+  min-width: 0;
+}
+.item-body > :first-child:not(p):not(.list) {
+  margin-top: 0.3rem;
+}
+
+/* [تسلسل]: خط مرقم متصل */
+figure {
+  margin: 1rem 0;
+}
+figcaption {
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.seq {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.seq > li {
+  position: relative;
+  padding-inline-start: 2.75rem;
+  padding-bottom: 1rem;
+  min-height: 2.75rem;
+}
+.seq > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(1rem - 1px);
+  top: 2rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--kind);
+  opacity: 0.55;
+}
+.seq > li:last-child {
+  padding-bottom: 0;
+}
+.seq > li:last-child::before {
+  display: none;
+}
+.seq .dot {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--kind);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.seq > li > .item-body {
+  padding-top: 0.15rem;
+}
+.seq > li.loop .dot {
+  background: transparent;
+  color: var(--kind);
+  border: 2px solid var(--kind);
+}
+.seq > li.loop .item-body {
+  color: var(--muted);
+}
+
+/* [شجرة] */
+.tree-root {
+  color: var(--text);
+}
+.branches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--line-strong);
+}
+.branch {
+  position: relative;
+  margin: 0.6rem 0;
+}
+.branch::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -1rem;
+  top: 0.9em;
+  width: 0.75rem;
+  height: 2px;
+  background: var(--line-strong);
+}
+.branch-label {
+  font-weight: 600;
+  color: var(--kind);
+}
+.leaves {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--line-strong);
+}
+.leaves li {
+  position: relative;
+  margin: 0.2rem 0;
+}
+.leaves li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -1rem;
+  top: 0.9em;
+  width: 0.6rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+@media (min-width: 641px) {
+  .branches.cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0 1.5rem;
+  }
+}
+
+/* [فخ]: لا تخلطي، بلا صندوق */
+.trap {
+  margin: 1.25rem 0;
+}
+.trap p {
+  margin: 0.2rem 0;
+}
+.trap-h {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--bad);
+  font-weight: 600;
+}
+
+/* [مذاكرة] و[نقاش] */
+.aside-note {
+  color: var(--muted);
+}
+.badge {
+  display: block;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge::before {
+  content: '● ';
+  font-size: 0.6rem;
+  vertical-align: middle;
+}
+.discuss .badge {
+  color: var(--kind);
+}
+
+/* [رابط] */
+.xref {
+  color: var(--muted);
+}
+.xref-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- الجداول ---------- */
+.table-wrap {
+  margin: 1rem 0;
+}
+.colbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.colbar-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  width: 100%;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tbl th,
+.tbl td {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.tbl th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom-color: var(--line-strong);
+}
+.tbl td.lead {
+  font-weight: 600;
+}
+.compare .tbl td + td,
+.compare .tbl th + th {
+  border-inline-start: 1px solid var(--line);
+}
+button.reveal {
+  border-style: dashed;
+}
+
+/* جدول قرار بخلايا قصيرة: شبكة تتسع لـ360px */
+.tbl.grid {
+  font-size: 0.82rem;
+}
+.tbl.grid th,
+.tbl.grid td {
+  padding: 0.35rem 0.2rem;
+  text-align: center;
+}
+.tbl.grid th:first-child,
+.tbl.grid td:first-child {
+  text-align: start;
+}
+.tbl.grid tr.group td {
+  color: var(--kind);
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .tbl:not(.grid) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tbl:not(.grid),
+  .tbl:not(.grid) tbody,
+  .tbl:not(.grid) tr,
+  .tbl:not(.grid) td {
+    display: block;
+    width: 100%;
+  }
+  .tbl:not(.grid) tr {
+    border-bottom: 1px solid var(--line);
+    padding: 0.6rem 0;
+  }
+  .tbl:not(.grid) td {
+    border: 0 !important;
+    padding: 0.2rem 0;
+  }
+  .tbl:not(.grid) td[data-label]:not([data-label=''])::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+}
+
+/* ---------- التنقل بين الفصول ---------- */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.chapter-nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- وضع الورق (القراءة فقط) ---------- */
+.reading.paper {
+  --text: #2b1d16;
+  --muted: #6b5442;
+  --line: #ddd0bd;
+  --line-strong: #bfa98c;
+  --accent: #8f5410;
+  --bad: #a3382c;
+  --data: #8a5a2e;
+  --analysis: #3f7a37;
+  --on-accent: #f6efe4;
+  background: #f6efe4;
+  color: var(--text);
+  max-width: none;
+}
+.reading.paper > * {
+  max-width: calc(46rem - 2 * var(--gutter));
+  margin-inline: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* «تخطّي إلى المحتوى»: يظهر عند التركيز بلوحة المفاتيح فقط */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--gutter);
+  top: -100px;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 6px;
+}
+main:focus,
+main h1:focus {
+  outline: none;
+}
