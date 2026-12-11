@@ -89,4 +89,7 @@
 > فلا تقنعْ بما دونَ النجومِ
 > — المتنبي
 
+ثم سطر الدعاء (بنمط .sf-dua في رَصين):
+> أسأل الله التوفيق والسداد لنا جميعًا 🤍
+
 ثم أيقونة قبعة التخرج (GraduationCap من @phosphor-icons/react، duotone، بلون الكراميل) و«رغد المرشدي»، ثم أيقونتا X (https://x.com/rudhAlmrshdi) وLinkedIn (https://www.linkedin.com/in/raghd-n-almrshdi-a95a38389) بنافذة جديدة، كل واحدة هدف لمس 44px مع aria-label. المرجع: ../rasin-night/src/components/SiteFooter.tsx وأنماط .site-foot في ../rasin-night/src/styles.css.

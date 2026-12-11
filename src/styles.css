@@ -703,8 +703,14 @@ main h1:focus {
   margin-top: 2px !important;
   font-size: 0.8rem;
 }
-.sf-sign {
+/* سطر الدعاء بنمط .sf-dua في رَصين، والاسم بعده بـ8px كما هناك */
+.sf-dua {
   margin-top: 14px !important;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.sf-sign {
+  margin-top: 8px !important;
   display: inline-flex;
   align-items: center;
   gap: 6px;

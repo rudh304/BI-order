@@ -39,6 +39,7 @@ export interface MapRow {
 export interface Footer {
   verse: [string, string]
   poet: string
+  dua: string
   name: string
   x: string
   linkedin: string

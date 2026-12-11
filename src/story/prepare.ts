@@ -101,7 +101,7 @@ export function parseMap(design: string): { map: MapRow[]; mapNote: string } {
   return { map, mapNote }
 }
 
-// «التذييل» من DESIGN.md: البيت وقائله، والاسم، ورابطا X وLinkedIn
+// «التذييل» من DESIGN.md: البيت وقائله، والدعاء، والاسم، ورابطا X وLinkedIn
 export function parseFooter(design: string): Footer {
   const sec = design.replace(/\r/g, '').split('## التذييل')[1]
   if (!sec) throw new Error('DESIGN.md: لا يوجد قسم «التذييل»')
@@ -109,11 +109,15 @@ export function parseFooter(design: string): Footer {
     .split('\n')
     .filter((l) => l.startsWith('>'))
     .map((l) => l.replace(/^>\s?/, '').trim())
-  const poet = quoted.find((l) => l.startsWith('—'))
-  const verse = quoted.filter((l) => !l.startsWith('—'))
+  // البيت قبل «— القائل»، والدعاء بعده
+  const pi = quoted.findIndex((l) => l.startsWith('—'))
+  const poet = quoted[pi]
+  const verse = quoted.slice(0, pi)
+  const dua = quoted[pi + 1]
   const name = sec.match(/و«([^»]+)»/)?.[1]
   const x = sec.match(/X \((https:\/\/x\.com\/[^)\s]+)\)/)?.[1]
   const linkedin = sec.match(/LinkedIn \((https:\/\/www\.linkedin\.com\/[^)\s]+)\)/)?.[1]
-  if (verse.length !== 2 || !poet || !name || !x || !linkedin) throw new Error('DESIGN.md: «التذييل» ناقص (البيت، القائل، الاسم، الرابطان)')
-  return { verse: verse as [string, string], poet: poet.replace(/^—\s*/, ''), name, x, linkedin }
+  if (pi < 0 || verse.length !== 2 || !dua || !name || !x || !linkedin)
+    throw new Error('DESIGN.md: «التذييل» ناقص (البيت، القائل، الدعاء، الاسم، الرابطان)')
+  return { verse: verse as [string, string], poet: poet.replace(/^—\s*/, ''), dua, name, x, linkedin }
 }

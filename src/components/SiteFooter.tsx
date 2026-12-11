@@ -11,6 +11,7 @@ export function SiteFooter() {
         <span>{f.verse[1]}</span>
       </p>
       <p className="sf-poet">— {f.poet}</p>
+      <p className="sf-dua">{f.dua}</p>
       <p className="sf-sign">
         <GraduationCap size={18} weight="duotone" aria-hidden="true" /> {f.name}
       </p>
