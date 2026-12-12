@@ -263,7 +263,7 @@ function GateResult({ n, results, retry }: { n: number; results: { q: Item; ok: 
                 </p>
                 <p className="sec-link">
                   <Link to={secHref(q.sec)}>
-                    ← القسم {secLabel(q.sec)} <span className="page-chip">ص{q.page}</span>
+                    ← القسم {secLabel(q.sec)}
                   </Link>
                 </p>
               </li>

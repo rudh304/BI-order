@@ -48,7 +48,7 @@ export function Mistakes() {
             items={round}
             doneExtra={
               <button type="button" className="btn-text" onClick={() => setRound(null)}>
-                ارجعي للصناديق
+                عودي إلى الصناديق
               </button>
             }
           />

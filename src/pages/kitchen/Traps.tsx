@@ -50,7 +50,7 @@ export function TrapsList({ list = traps, practice = true }: { list?: Trap[]; pr
               <div key={g.key} className="trap-group">
                 <p className="trap-sec">
                   <Link to={secHref(g.traps[0].sec)}>
-                    {secLabel(g.traps[0].sec)} <span className="page-chip">{g.traps[0].sec.pageLabel}</span>
+                    {secLabel(g.traps[0].sec)}
                   </Link>
                 </p>
                 {g.traps.map((t, i) => (

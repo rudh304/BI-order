@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { TableBlock } from '../content/types'
-import { Inline, plain } from './Inline'
+import { Inline, plain, shows } from './Inline'
 
 // على الشاشة الضيقة يصير كل صف كتلة، وكل خلية تحمل اسم عمودها (CSS)، دون حذف عمود
 export function Table({ b }: { b: TableBlock }) {
@@ -24,7 +24,7 @@ function GridTable({ b }: { b: TableBlock }) {
 
   return (
     <figure className={`table-wrap${compare ? ' compare' : ''}`}>
-      {b.caption && (
+      {shows(b.caption) && (
         <figcaption>
           <Inline text={b.caption} />
         </figcaption>
@@ -89,7 +89,7 @@ function GridTable({ b }: { b: TableBlock }) {
 function TreeTable({ b }: { b: TableBlock }) {
   return (
     <figure className="tree">
-      {b.caption && (
+      {shows(b.caption) && (
         <figcaption className="tree-root">
           <Inline text={b.caption} />
         </figcaption>

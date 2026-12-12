@@ -6,6 +6,7 @@ import { parseChapter, resolveLinks } from '../src/content/parse'
 import { buildCards, collectTraps, prepareQuestions } from '../src/kitchen/prepare'
 import { parseStory } from '../src/story/prepare'
 import { prepareLabs } from '../src/labs/prepare'
+import { iconsModule, prepareIcons, type IconsFile } from '../src/content/icons'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -32,6 +33,22 @@ export function loadLabs(chapters = loadChapters(), story = loadStory(chapters))
   return prepareLabs(chapters, readFileSync(join(root, 'DESIGN.md'), 'utf8'), readFileSync(join(root, 'STORY.md'), 'utf8'), story.stations)
 }
 
+export function loadIcons(chapters = loadChapters()) {
+  const file = JSON.parse(readFileSync(join(root, 'content', 'icons.json'), 'utf8')) as IconsFile
+  // نقرأ ملفات الحزمة نصًّا (index.mjs وdefs/): أسرع بكثير من استيراد المكتبة كلها
+  const dist = join(root, 'node_modules', '@phosphor-icons', 'react', 'dist')
+  return prepareIcons(file, chapters, {
+    index: readFileSync(join(dist, 'index.mjs'), 'utf8'),
+    defs: (f) => {
+      try {
+        return readFileSync(join(dist, 'defs', `${f}.mjs`), 'utf8')
+      } catch {
+        return null
+      }
+    },
+  })
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
     const chapters = loadChapters()
@@ -42,6 +59,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const story = loadStory(chapters)
     writeFileSync(join(root, 'src', 'data', 'story.json'), JSON.stringify(story))
     writeFileSync(join(root, 'src', 'data', 'labs.json'), JSON.stringify(loadLabs(chapters, story)))
+    const icons = loadIcons(chapters)
+    writeFileSync(join(root, 'src', 'data', 'icons.tsx'), iconsModule(icons.sections, icons.parts))
+    console.log(`icons: ${Object.keys(icons.sections).length} قسمًا · ${Object.keys(icons.parts).length} أيقونة`)
     console.log(`story: ${story.stations.length} محطات · ${story.stations.reduce((a, s) => a + s.segments.length, 0)} مقطعًا`)
     console.log(
       `content: ${chapters.length} فصول · ${kitchen.items.length} سؤالًا + ${kitchen.cases.length} قضايا · ${kitchen.traps.length} فخًا · ${kitchen.cards.length} بطاقة ← src/data/`,

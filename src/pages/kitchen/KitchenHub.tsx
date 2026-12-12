@@ -6,6 +6,8 @@ import { dayNumber, dueIds } from '../../kitchen/engine'
 import { useKitchen } from '../../kitchen/store'
 import { labs } from '../../labs/registry'
 import { ResetProgress } from '../../components/ResetProgress'
+import { UiIcon } from '../../components/UiIcon'
+import { UI_ICONS } from '../../content/icons'
 
 export function KitchenHub() {
   const { deck, results } = useKitchen()
@@ -16,17 +18,18 @@ export function KitchenHub() {
   }, [])
 
   const corners = [
-    { to: '/kitchen/mixed', name: 'اختبار مخلوط', note: `10 أو 20 أو 40 سؤالًا مخلوطة بين الفصول، مع فلتر الفصول والمستوى · ${items.length} سؤالًا في البنك` },
-    { to: '/kitchen/traps', name: 'لا تخلطي', note: `${traps.length} فخًا من المحتوى، وتحت كل قسم أسئلة صِلي وصواب/خطأ` },
-    { to: '/kitchen/cases', name: 'قضايا المقهى', note: `${cases.length} قضايا، كل واحدة تجمع فصولًا مختلفة` },
+    { to: '/kitchen/mixed', icon: UI_ICONS.corners.mixed, name: 'اختبار مخلوط', note: `10 أو 20 أو 40 سؤالًا مخلوطة بين الفصول، مع فلتر الفصول والمستوى · ${items.length} سؤالًا في البنك` },
+    { to: '/kitchen/traps', icon: UI_ICONS.corners.traps, name: 'لا تخلطي', note: `${traps.length} فخًا من المحتوى، وتحت كل قسم أسئلة صِلي وصواب/خطأ` },
+    { to: '/kitchen/cases', icon: UI_ICONS.corners.cases, name: 'قضايا المقهى', note: `${cases.length} قضايا، كل واحدة تجمع فصولًا مختلفة` },
     {
       to: '/kitchen/mistakes',
+      icon: UI_ICONS.corners.mistakes,
       name: 'أخطائي',
       note: inDeck ? `${inDeck} في الصناديق · ${due} مستحقة اليوم` : 'كل خطأ في أي تدريب يدخل هنا، ويخرج بعد ثلاث إجابات صحيحة متتالية',
     },
-    { to: '/kitchen/labs', name: 'المعامل', note: `${labs.length} معامل: تفاعل قصير مع تصحيح فوري، وكل واحد داخل محطته أيضًا` },
-    { to: '/kitchen/cards', name: 'بطاقات المراجعة', note: `${cards.length} بطاقة من جداول المصطلحات والتعريفات` },
-    { to: '/kitchen/night', name: 'ليلة الاختبار', note: 'الفخاخ + أخطائي المتبقية + التسلسلات فقط' },
+    { to: '/kitchen/labs', icon: UI_ICONS.corners.labs, name: 'المعامل', note: `${labs.length} معامل: تفاعل قصير مع تصحيح فوري، وكل واحد داخل محطته أيضًا` },
+    { to: '/kitchen/cards', icon: UI_ICONS.corners.cards, name: 'بطاقات المراجعة', note: `${cards.length} بطاقة من جداول المصطلحات والتعريفات` },
+    { to: '/kitchen/night', icon: UI_ICONS.corners.night, name: 'ليلة الاختبار', note: 'الفخاخ + أخطائي المتبقية + التسلسلات فقط' },
   ]
 
   return (
@@ -37,6 +40,10 @@ export function KitchenHub() {
           <p className="brand">طلبٌ واحد</p>
           <h1>المطبخ</h1>
           <p className="muted">غرفة التدريب. مفتوحة دائمًا لكل الفصول.</p>
+          <p className="quick-note">
+            تريدين مراجعة سريعة؟ ابدئي <Link to="/kitchen/mixed">بالاختبار المخلوط</Link> أو{' '}
+            <Link to="/kitchen/night">ليلة الاختبار</Link>.
+          </p>
         </header>
         <ProgressLine results={results} />
         <div className="reset-row">
@@ -46,7 +53,10 @@ export function KitchenHub() {
           {corners.map((c) => (
             <li key={c.to}>
               <Link to={c.to} className="corner">
-                <span className="corner-name">{c.name}</span>
+                <span className="corner-name">
+                  <UiIcon name={c.icon} className="corner-icon" />
+                  {c.name}
+                </span>
                 <span className="corner-note">{c.note}</span>
               </Link>
             </li>

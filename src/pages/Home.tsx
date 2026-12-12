@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { Topbar } from '../components/Topbar'
 import { Inline } from '../components/Inline'
 import { Cup } from '../components/Cup'
+import { UiIcon } from '../components/UiIcon'
+import { UI_ICONS } from '../content/icons'
 import { story } from '../story/data'
 import { CLOSING, isUnlocked, nextStation } from '../story/journey'
 import { useKitchen } from '../kitchen/store'
@@ -43,13 +45,23 @@ export function Home() {
           ))}
         </div>
 
-        <div className="actions">
-          <Link to={startTo} className="btn">
-            ابدئي الرحلة
-          </Link>
-          <Link to="/manager" className="btn-text">
-            المذاكرة مباشرة
-          </Link>
+        <div className="ways">
+          <div className="way">
+            <Link to={startTo} className="btn" aria-describedby="way-journey">
+              ابدئي الرحلة
+            </Link>
+            <p id="way-journey" className="way-note">
+              الرحلة كاملة: المحطات بالترتيب مع قصة المقهى والمعامل وأسئلة كل محطة.
+            </p>
+          </div>
+          <div className="way">
+            <Link to="/manager" className="btn btn-quiet" aria-describedby="way-study">
+              المذاكرة مباشرة
+            </Link>
+            <p id="way-study" className="way-note">
+              مراجعة سريعة: ملف المدير كاملًا، واختبارات المطبخ مباشرة، بلا قصة.
+            </p>
+          </div>
         </div>
 
         <h2 className="map-h">خريطة الرحلة</h2>
@@ -65,7 +77,10 @@ export function Home() {
                   {n === CLOSING ? '↻' : num}
                 </span>
                 <span className="stop-body">
-                  <span className="stop-title">{n === CLOSING ? row.label : title}</span>
+                  <span className="stop-title">
+                    <UiIcon name={UI_ICONS.stations[(n === CLOSING ? 7 : n) - 1]} className="stop-icon" />
+                    {n === CLOSING ? row.label : title}
+                  </span>
                   <span className="stop-meta">
                     {row.chapter}
                     {row.question && ` · ${row.question}`}

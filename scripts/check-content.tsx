@@ -6,8 +6,9 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
-import { loadChapters } from './build-content'
+import { loadChapters, loadIcons, loadKitchen, loadLabs, loadStory } from './build-content'
 import { isSeparatorRow, sectionForPage } from '../src/content/parse'
+import { hasPageRef, stripPages } from '../src/content/pages'
 import { ChapterView } from '../src/components/ChapterView'
 import type { Chapter } from '../src/content/types'
 
@@ -74,17 +75,73 @@ function checkWords(n: number, src: string, html: string) {
     .replace(/\r/g, '')
     .split('\n')
     .filter((l) => !isSeparatorRow(l))
+    // أرقام الصفحات لا تُعرض: تُحذف من الملف قبل المقارنة بالطريقة نفسها
+    .map((l) => stripPages(l.replace(TAGS_RE, ' ')))
     .join('\n')
-    .replace(TAGS_RE, ' ')
     .replace(/\*\*/g, '')
-  // الوسوم السطرية (strong وbdi) لا تفصل الكلمات، والكتلية تفصلها
-  const shown = bag(tokens(decode(html.replace(/<\/?(strong|bdi)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' '))))
+  // الوسوم السطرية (strong وbdi وcode) لا تفصل الكلمات، والكتلية تفصلها
+  const text = decode(html.replace(/<\/?(strong|bdi|code)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' '))
+  const shown = bag(tokens(text))
+  // لا رقم صفحة في النص المعروض
+  if (hasPageRef(text)) err(`ف${n}: رقم صفحة ظاهر في الصفحة: ${pageRefsIn(text).join('، ')}`)
   const missing: string[] = []
   for (const [w, k] of bag(tokens(srcText))) {
     const have = shown.get(w) ?? 0
     if (have < k) missing.push(`«${w}» ${have}/${k}`)
   }
   if (missing.length) err(`ف${n}: كلمات من الملف لا تظهر في الصفحة بعددها: ${missing.slice(0, 20).join('، ')}${missing.length > 20 ? ' …' : ''}`)
+}
+
+// مقتطف حول كل رقم صفحة في نص (للرسالة)
+function pageRefsIn(text: string) {
+  return [...text.matchAll(/(?<![؀-ۿ])(?:ص\s?\d|الصفحات \d)|صفحات الملف|صفحة الملف/g)]
+    .slice(0, 8)
+    .map((m) => `«…${text.slice(Math.max(0, m.index! - 12), m.index! + 14).replace(/\s+/g, ' ')}…»`)
+}
+
+// ---------- لا أرقام صفحات في الأسئلة، ولا فيما يُعرض بعد حذفها ----------
+function checkNoPages(chapters: Chapter[]) {
+  // why وwrong وكل نصوص الأسئلة: الملف نفسه بلا أرقام صفحات (حُذفت منه يدويًا)
+  const qs = JSON.parse(readFileSync(join(root, 'content', 'questions.json'), 'utf8')) as Record<string, unknown>[]
+  let texts = 0
+  const scan = (where: string, s: unknown) => {
+    if (typeof s !== 'string') return
+    texts++
+    if (hasPageRef(s)) err(`${where}: رقم صفحة: ${pageRefsIn(s).join('، ')}`)
+  }
+  const one = (x: Record<string, unknown>) => {
+    for (const f of ['q', 'why', 'story', 'title']) scan(`سؤال ${x.id}.${f}`, x[f])
+    for (const [k, v] of Object.entries((x.wrong as Record<string, string>) ?? {})) {
+      scan(`سؤال ${x.id}.wrong`, v)
+      scan(`سؤال ${x.id}.wrong`, k)
+    }
+    for (const o of [...((x.options as string[]) ?? []), ...((x.items as string[]) ?? []), ...((x.pairs as string[][]) ?? []).flat()]) scan(`سؤال ${x.id}`, o)
+  }
+  for (const x of qs) (x.type === 'case' ? [x, ...((x.parts as Record<string, unknown>[]) ?? [])] : [x]).forEach(one)
+  // ما يُعرض من بقية البيانات (الفخاخ، والبطاقات، والقصة، والمعامل) لا يبقى فيه رقم بعد stripPages
+  const story = loadStory(chapters)
+  const rest = JSON.stringify([loadKitchen(chapters).traps, loadKitchen(chapters).cards, story, loadLabs(chapters, story)])
+  const strings = [...rest.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`) as string)
+  for (const s of strings) if (hasPageRef(stripPages(s))) err(`نص معروض يبقى فيه رقم صفحة: ${pageRefsIn(stripPages(s)).join('، ')}`)
+  return texts + strings.length
+}
+
+// ---------- الأيقونات: كل مفتاح في icons.json له قسم موجود ----------
+function checkIcons(chapters: Chapter[]) {
+  const file = JSON.parse(readFileSync(join(root, 'content', 'icons.json'), 'utf8')) as { sections: Record<string, Record<string, string>> }
+  let n = 0
+  for (const [ch, map] of Object.entries(file.sections))
+    for (const num of Object.keys(map)) {
+      n++
+      const c = chapters.find((x) => x.n === Number(ch))
+      if (!c?.sections.some((s) => s.num === num)) err(`icons.json: المفتاح ${num} في الفصل ${ch} بلا قسم موجود`)
+    }
+  try {
+    loadIcons(chapters)
+  } catch (e) {
+    err((e as Error).message)
+  }
+  return n
 }
 
 // ---------- الأسئلة ----------
@@ -171,6 +228,8 @@ table.push(`| المجموع | ${cellT(0)} | ${cellT(1)} | ${cellT(2)} | ${cellT
 
 const q = checkQuestions(chapters)
 const cov = checkCoverage(chapters)
+const noPages = checkNoPages(chapters)
+const icons = checkIcons(chapters)
 
 console.log('\n(الملف / الموقع)')
 console.log('| الفصل | أقسام (##) | عناوين فرعية (# و###) | بنود | صفوف جداول |')
@@ -178,10 +237,12 @@ console.log('|---|---|---|---|---|')
 table.forEach((l) => console.log(l))
 console.log(`\nالأسئلة: ${q.questions} سؤالًا، ${q.refs} مرجع صفحة (مع أجزاء القضايا)`)
 console.log(`COVERAGE.md: ${cov} صفحة`)
+console.log(`أرقام الصفحات: فُحص ${noPages} نصًّا (الأسئلة بحقولها why وwrong، والفخاخ والبطاقات والقصة والمعامل) وصفحات الفصول الست`)
+console.log(`الأيقونات: فُحص ${icons} مفتاحًا في icons.json`)
 
 if (errors.length) {
   console.error(`\n✗ ${errors.length} مشكلة:`)
   errors.forEach((e) => console.error('  - ' + e))
   process.exit(1)
 }
-console.log('\n✓ check:content نجح: كل العناوين والبنود والصفوف والكلمات ظاهرة، وكل page له قسم.')
+console.log('\n✓ check:content نجح: كل العناوين والبنود والصفوف والكلمات ظاهرة، وكل page له قسم، ولا رقم صفحة معروض، ولكل أيقونة قسم.')

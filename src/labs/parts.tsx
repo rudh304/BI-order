@@ -16,7 +16,7 @@ const Mark = ({ ok }: { ok: boolean }) => (
 
 // «مثال المقهى»: كل رقم أو اسم من القصة ليس محتوى
 export function CafeTag() {
-  return <p className="cafe-tag">مثال المقهى · للتوضيح، وليس من المنهج</p>
+  return <p className="cafe-tag tag-extra">مثال المقهى · للتوضيح، وليس من المنهج</p>
 }
 
 // سطر الختام في كل معمل: «هذا اسمه في المنهج: …» برابط القسم s-X-Y
@@ -190,7 +190,7 @@ export function Sorter({
                   const m = markOf(it.id)
                   return (
                     <li key={it.id} className={m === null ? '' : m ? 'is-ok' : 'is-bad'}>
-                      <button type="button" className="bin-item" disabled={checked} onClick={() => unplace(it.id)} aria-label={checked ? undefined : 'أرجعيه'}>
+                      <button type="button" className="bin-item" disabled={checked} onClick={() => unplace(it.id)} aria-label={checked ? undefined : 'أعيديه'}>
                         {m !== null && <Mark ok={m} />}
                         <span>
                           <Inline text={it.text} />

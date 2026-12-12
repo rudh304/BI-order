@@ -62,7 +62,7 @@ function OrderView({ q, shuffled, answered, onAnswer }: { q: Order; shuffled: st
   const marks = answered ? orderPositions(q, placed) : null
   return (
     <div className="order">
-      <p className="hint">انقري العناصر بالترتيب الصحيح، والنقر على عنصر في ترتيبك يرجعه.</p>
+      <p className="hint">انقري العناصر بالترتيب الصحيح، والنقر على عنصر في ترتيبك يُعيده.</p>
       <ol className="order-slots" aria-label="ترتيبك">
         {q.items.map((_, i) => (
           <li key={i} className={marks ? (marks[i] ? 'is-ok' : 'is-bad') : ''}>
@@ -214,7 +214,7 @@ export function Feedback({ q, ok }: { q: Item; ok: boolean }) {
       )}
       <p className="sec-link">
         <Link to={secHref(q.sec)}>
-          ← القسم {secLabel(q.sec)} <span className="page-chip">ص{q.page}</span>
+          ← القسم {secLabel(q.sec)}
         </Link>
       </p>
     </div>

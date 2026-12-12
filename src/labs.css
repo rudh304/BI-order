@@ -42,11 +42,11 @@
   margin: 0.5rem 0;
 }
 
-/* «مثال المقهى» */
+/* «مثال المقهى»: وسم صغير بلون الهيل */
 .cafe-tag {
   display: inline-block;
-  color: var(--hand);
-  font-size: 0.8rem;
+  color: var(--analysis);
+  font-size: 0.75rem;
   font-weight: 600;
   margin: 0.25rem 0;
 }

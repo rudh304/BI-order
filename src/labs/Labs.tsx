@@ -231,7 +231,7 @@ export function DecisionLab() {
   const acts = rule >= 0 ? actionsFor(d, rule) : []
   return (
     <div className="lab-body">
-      <p className="lab-task">جدول السلايد ص37 كما هو. اختاري الشروط الثلاثة، فيضيء عمود القاعدة وإجراؤها.</p>
+      <p className="lab-task">جدول السلايد كما هو. اختاري الشروط الثلاثة، فيضيء عمود القاعدة وإجراؤها.</p>
       <div className="conds" dir="ltr">
         {d.conditions.map((c, k) => (
           <div key={c.label} className="cond" role="group" aria-label={c.label}>
@@ -321,11 +321,11 @@ export function LpLab() {
   const region = [c, { x1: lp.x1max, x2: lp.x2max }, a].map((q) => `${sx(q.x1)},${sy(q.x2)}`).join(' ')
   return (
     <div className="lab-body">
-      <p className="lab-task">مثال السلايد ص40 كما هو. انقري نقطة لتحسبي Z عندها.</p>
+      <p className="lab-task">مثال السلايد كما هو. انقري نقطة لتحسبي Z عندها.</p>
       <p className="lab-formula" dir="ltr">
-        {lp.objective}
+        <code className="formula">{lp.objective}</code>
         <br />
-        S.TO: {lp.constraints.join(' · ')} · X₁, X₂ ≥ 0
+        <code className="formula">S.TO: {lp.constraints.join(' · ')} · X₁, X₂ ≥ 0</code>
       </p>
       <div className="lp-plot" dir="ltr">
         <svg viewBox="0 0 320 300" role="img" aria-label="الرسم: الخطوط الثلاثة والنقاط A وB وC">
@@ -395,7 +395,9 @@ export function LpLab() {
       </div>
       {p && (
         <p className="lab-result" role="status" dir="ltr">
-          Z({p.name}) = {lp.z[0]} × {p.x1} + {lp.z[1]} × {p.x2} = <strong>{zAt(lp, p)}</strong>
+          <code className="formula">
+            Z({p.name}) = {lp.z[0]} × {p.x1} + {lp.z[1]} × {p.x2} = <strong>{zAt(lp, p)}</strong>
+          </code>
         </p>
       )}
       <Choice
@@ -405,10 +407,10 @@ export function LpLab() {
         explain={
           <>
             <p dir="ltr" className="lab-formula">
-              {lp.points.map((q) => `Z(${q.name}) = ${zAt(lp, q)}`).join(' · ')}
+              <code className="formula">{lp.points.map((q) => `Z(${q.name}) = ${zAt(lp, q)}`).join(' · ')}</code>
             </p>
             <p className="aside-note study">
-              <span className="badge">للتذكر · ليست من السلايدات</span>صورة السلايد مقصوصة قبل الخطوة الأخيرة، والتعويض في Z إكمال للحل.
+              <span className="badge tag-extra">للتذكر · ليست من السلايدات</span>صورة السلايد مقصوصة قبل الخطوة الأخيرة، والتعويض في Z إكمال للحل.
             </p>
           </>
         }

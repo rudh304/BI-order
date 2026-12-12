@@ -16,7 +16,7 @@ export function ManagerIndex() {
       <header className="index-head">
         <p className="brand">طلبٌ واحد</p>
         <h1>ملف المدير</h1>
-        <p className="muted">المنهج كاملًا بالترتيب، وبجانب كل قسم رقم صفحته في ملف السلايدات.</p>
+        <p className="muted">المنهج كاملًا بالترتيب.</p>
       </header>
 
       <ol className="chapters">

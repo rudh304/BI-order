@@ -30,7 +30,7 @@ export function ChapterPage() {
     return (
       <main className="page">
         <p>لا يوجد فصل بهذا الرقم.</p>
-        <Link to="/manager">ارجعي للفهرس</Link>
+        <Link to="/manager">عودي إلى الفهرس</Link>
       </main>
     )
 

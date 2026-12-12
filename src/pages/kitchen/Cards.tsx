@@ -73,7 +73,7 @@ export function Cards() {
                 ))}
                 <p className="sec-link">
                   <Link to={secHref(card.sec)}>
-                    ← {secLabel(card.sec)} <span className="page-chip">{card.sec.pageLabel}</span>
+                    ← {secLabel(card.sec)}
                   </Link>
                 </p>
               </div>

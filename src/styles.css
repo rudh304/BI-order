@@ -242,13 +242,6 @@ button.chip[aria-pressed='true'] {
   padding-inline-start: 2.7rem;
   font-size: 0.92rem;
 }
-.page-chip {
-  flex: none;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 400;
-  white-space: nowrap;
-}
 
 /* ---------- الفصل ---------- */
 .chapter-head h1 {
@@ -317,9 +310,6 @@ button.chip[aria-pressed='true'] {
 }
 .sec-num {
   color: var(--kind);
-}
-.sec .page-chip {
-  margin-inline-start: 0.25rem;
 }
 
 p {
@@ -790,4 +780,118 @@ main h1:focus {
 .reset-actions button.reset-yes {
   background: #b8321c;
   color: #fff;
+}
+
+/* ======================= التمييز بالألوان (على الإسبريسو، وتباين 4.5:1 على الأقل) ======================= */
+:root {
+  --strong: #f3c98b; /* النص العريض في content/: كراميل فاتح */
+  --en: #bca98f; /* المصطلحات الإنجليزية داخل النص العربي */
+  --formula: #f3d9b1; /* المعادلات والرموز */
+  --formula-bg: rgba(224, 164, 88, 0.12);
+}
+/* وضع «ورق» الفاتح: بدائل داكنة بالفكرة نفسها */
+.reading.paper {
+  --strong: #8a4b0f;
+  --en: #6b5442;
+  --formula: #5c3a10;
+  --formula-bg: rgba(143, 84, 16, 0.1);
+}
+
+main strong {
+  font-weight: 600;
+  color: var(--strong);
+}
+/* العناوين لا تُلوَّن، والحالات الملونة (صحيح/خطأ) والروابط والأزرار تحتفظ بلونها */
+main :is(h1, h2, h3, h4) strong,
+main a strong,
+main .is-ok strong,
+main .is-bad strong,
+main .is-dim strong,
+main .verdict strong,
+main .btn strong,
+main button.chip[aria-pressed='true'] strong {
+  color: inherit;
+}
+
+bdi.en {
+  color: var(--en);
+}
+strong bdi.en,
+a bdi.en,
+.muted bdi.en,
+.is-ok bdi.en,
+.is-bad bdi.en,
+.is-dim bdi.en,
+.btn bdi.en,
+button.chip[aria-pressed='true'] bdi.en,
+:is(h1, h2, h3, h4) bdi.en {
+  color: inherit;
+}
+
+code.formula {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.9em;
+  color: var(--formula);
+  background: var(--formula-bg);
+  border-radius: 4px;
+  padding: 0 0.3em;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+code.formula strong {
+  color: inherit;
+}
+
+/* «مثال المقهى» وما ليس من السلايدات: وسم صغير بلون الهيل */
+.tag-extra,
+.badge.tag-extra {
+  color: var(--analysis);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ======================= الأيقونات (Phosphor duotone بلون الكراميل، زخرفية) ======================= */
+.ui-icon {
+  flex: none;
+  color: var(--accent);
+  vertical-align: -0.2em;
+}
+.sec-icon,
+.stop-icon,
+.corner-icon {
+  margin-inline-end: 0.4rem;
+}
+.trap-h .ui-icon {
+  color: inherit;
+}
+.xref-icon {
+  margin-inline-end: 0.3rem;
+}
+
+/* ======================= الطريقتان في الرئيسية ======================= */
+.ways {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+@media (min-width: 641px) {
+  .ways {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.way-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+a.btn.btn-quiet {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.quick-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
 }

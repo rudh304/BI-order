@@ -1,0 +1,87 @@
+{
+ "_note": "أيقونات Phosphor (duotone) للمحتوى: sections[الفصل][رقم القسم] أيقونة بجانب عنوان القسم (##) في ملف المدير. للعرض فقط ولا تضيف معلومة.",
+ "sections": {
+  "1": {
+   "1.1": "Lightbulb",
+   "1.2": "Train",
+   "1.3": "ArrowsClockwise",
+   "1.4": "Brain",
+   "1.5": "ClockCounterClockwise",
+   "1.6": "TreeStructure",
+   "1.7": "ThumbsUp",
+   "1.8": "AirplaneTilt",
+   "1.9": "ArrowsLeftRight",
+   "1.10": "Cube",
+   "1.11": "ChartLine"
+  },
+  "2": {
+   "2.1": "Database",
+   "2.2": "Warehouse",
+   "2.3": "ListChecks",
+   "2.4": "Target",
+   "2.5": "Stack",
+   "2.6": "ArrowsMerge",
+   "2.7": "Storefront",
+   "2.8": "Hammer",
+   "2.9": "WarningCircle",
+   "2.10": "Gauge",
+   "2.11": "ArrowsClockwise",
+   "2.12": "Ruler",
+   "2.13": "Scales",
+   "2.14": "Sigma"
+  },
+  "3": {
+   "3.1": "ChartBar",
+   "3.2": "Database",
+   "3.3": "Broom",
+   "3.4": "TreeStructure",
+   "3.5": "PaintBrush",
+   "3.6": "Wrench",
+   "3.7": "MathOperations",
+   "3.8": "ChartBar",
+   "3.9": "FileText",
+   "3.10": "ChartPieSlice",
+   "3.11": "SquaresFour"
+  },
+  "4": {
+   "4.1": "Pickaxe",
+   "4.2": "Atom",
+   "4.3": "Crosshair",
+   "4.4": "Footprints",
+   "4.5": "Gear",
+   "4.6": "Briefcase",
+   "4.7": "Path",
+   "4.8": "ArrowsClockwise",
+   "4.9": "Key",
+   "4.10": "Toolbox",
+   "4.11": "Bug"
+  },
+  "5": {
+   "5.1": "TextAa",
+   "5.2": "Article",
+   "5.3": "GitDiff",
+   "5.4": "FileSearch",
+   "5.5": "Translate",
+   "5.6": "ChatCenteredText",
+   "5.7": "Globe",
+   "5.8": "CursorClick",
+   "5.9": "ChartLineUp",
+   "5.10": "UsersThree",
+   "5.11": "ShareNetwork",
+   "5.12": "Newspaper",
+   "5.13": "Smiley",
+   "5.14": "UserFocus",
+   "5.15": "Graph"
+  },
+  "6": {
+   "6.1": "Signpost",
+   "6.2": "CloudSun",
+   "6.3": "Shapes",
+   "6.4": "TreeStructure",
+   "6.5": "Table",
+   "6.6": "ChartLine",
+   "6.7": "DiceFive",
+   "6.8": "Sliders"
+  }
+ }
+}

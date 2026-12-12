@@ -34,7 +34,7 @@ export function SectionQuiz() {
         <p className="crumb">
           <Link to={`/manager/${n}#${section.id}`}>
             → {section.num ? `${section.num} ` : ''}
-            {section.title.replace(/\*\*/g, '')} <span className="page-chip">{section.pageLabel}</span>
+            {section.title.replace(/\*\*/g, '')}
           </Link>
         </p>
         <h1 className="page-h">اختبريني</h1>

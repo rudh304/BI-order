@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import type { Block, FlowBlock, ListBlock, NoteBlock } from '../content/types'
-import { Inline, isLatin } from './Inline'
+import { Inline, isLatin, shows } from './Inline'
+import { UiIcon } from './UiIcon'
+import { UI_ICONS } from '../content/icons'
 import { Table } from './Table'
 
 // data-c يستخدمه check:content لعدّ ما يظهر فعلًا في الصفحة
@@ -17,6 +19,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
     case 'p':
+      if (!shows(b.text)) return null
       return isLatin(b.text) ? (
         <p className="en" dir="ltr" lang="en">
           <Inline text={b.text} />
@@ -61,7 +64,7 @@ function List({ b }: { b: ListBlock }) {
 function SeqList({ b }: { b: ListBlock }) {
   return (
     <figure className="seq-wrap">
-      {b.caption && (
+      {shows(b.caption) && (
         <figcaption>
           <Inline text={b.caption} />
         </figcaption>
@@ -84,7 +87,7 @@ function SeqList({ b }: { b: ListBlock }) {
 function Flow({ b }: { b: FlowBlock }) {
   return (
     <figure className="seq-wrap">
-      {b.intro && (
+      {shows(b.intro) && (
         <figcaption>
           <Inline text={b.intro} />
         </figcaption>
@@ -120,7 +123,7 @@ function Flow({ b }: { b: FlowBlock }) {
 function TreeList({ b }: { b: ListBlock }) {
   return (
     <figure className="tree">
-      {b.caption && (
+      {shows(b.caption) && (
         <figcaption className="tree-root">
           <Inline text={b.caption} />
         </figcaption>
@@ -151,21 +154,12 @@ function TreeList({ b }: { b: ListBlock }) {
   )
 }
 
-function WarnIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="M12 3 2 21h20L12 3Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M12 10v5M12 18v.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  )
-}
-
 // [فخ]: عنوان «لا تخلطي» بلون التنبيه ثم النص، بلا صندوق. يُستخدم في المطبخ أيضًا
 export function TrapText({ text }: { text: string }) {
   return (
     <aside className="trap" aria-label="لا تخلطي">
       <p className="trap-h">
-        <WarnIcon />
+        <UiIcon name={UI_ICONS.trap} size={20} />
         لا تخلطي
       </p>
       <p>
@@ -180,6 +174,7 @@ function Note({ b }: { b: NoteBlock }) {
   if (b.kind === 'link')
     return (
       <p className="xref">
+        <UiIcon name={UI_ICONS.link} size={18} className="xref-icon" />
         <Inline text={b.text} />{' '}
         {b.target && (
           <Link to={b.target.href} className="xref-link">
@@ -190,7 +185,7 @@ function Note({ b }: { b: NoteBlock }) {
     )
   return (
     <p className={`aside-note ${b.kind}`}>
-      <span className="badge">{b.kind === 'study' ? 'للتذكر · ليست من السلايدات' : 'سؤال نقاش'}</span>
+      <span className={b.kind === 'study' ? 'badge tag-extra' : 'badge'}>{b.kind === 'study' ? 'للتذكر · ليست من السلايدات' : 'سؤال نقاش'}</span>
       <Inline text={b.text} />
     </p>
   )

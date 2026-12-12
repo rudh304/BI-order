@@ -1,12 +1,10 @@
 import { Link } from 'react-router-dom'
-import type { Chapter, Section } from '../content/types'
+import type { Chapter } from '../content/types'
 import { kindOf } from '../content/data'
 import { sectionItems } from '../kitchen/data'
 import { Blocks } from './Blocks'
-
-export function PageChip({ s }: { s: Section }) {
-  return <span className="page-chip">{s.pageLabel}</span>
-}
+import { UiIcon } from './UiIcon'
+import { SECTION_ICONS } from '../data/icons'
 
 export function SectionToc({ chapter }: { chapter: Chapter }) {
   return (
@@ -16,7 +14,6 @@ export function SectionToc({ chapter }: { chapter: Chapter }) {
           <Link to={`/manager/${chapter.n}#${s.id}`}>
             {s.num && <span className="toc-num">{s.num}</span>}
             <span className="toc-title">{s.title}</span>
-            <PageChip s={s} />
           </Link>
         </li>
       ))}
@@ -61,7 +58,8 @@ export function ChapterView({ chapter }: { chapter: Chapter }) {
               </p>
             )}
             <H id={`${s.id}-h`} data-c="h">
-              {s.num && <span className="sec-num">{s.num}</span>} {s.title} <PageChip s={s} />
+              <UiIcon name={SECTION_ICONS[s.id]} className="sec-icon" />
+              {s.num && <span className="sec-num">{s.num}</span>} {s.title}
             </H>
             <Blocks blocks={s.blocks} />
           </section>
