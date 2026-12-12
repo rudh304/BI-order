@@ -68,14 +68,14 @@ export function TrapsList({ list = traps, practice = true }: { list?: Trap[]; pr
 
 export function Traps() {
   useEffect(() => {
-    document.title = 'لا تخلطي · المطبخ'
+    document.title = 'لا تخلطي · قاعة التدريب'
   }, [])
   return (
     <>
       <Topbar />
       <main className="page">
         <p className="crumb">
-          <Link to="/kitchen">المطبخ</Link>
+          <Link to="/kitchen">قاعة التدريب</Link>
         </p>
         <h1 className="page-h">لا تخلطي</h1>
         <p className="muted">كل الفخاخ من ملف المدير، وتحت كل قسم أسئلة صِلي وصواب/خطأ المرتبطة به.</p>

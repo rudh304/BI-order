@@ -23,7 +23,7 @@ export function MixedQuiz() {
   const [n, setN] = useState(0)
 
   useEffect(() => {
-    document.title = 'اختبار مخلوط · المطبخ'
+    document.title = 'اختبار مخلوط · قاعة التدريب'
   }, [])
 
   const pool = useMemo(() => items.filter((q) => chs.includes(q.ch) && levels.includes(q.l ?? 0)), [chs, levels])
@@ -37,7 +37,7 @@ export function MixedQuiz() {
       <Topbar />
       <main className="page">
         <p className="crumb">
-          <Link to="/kitchen">المطبخ</Link>
+          <Link to="/kitchen">قاعة التدريب</Link>
         </p>
         <h1 className="page-h">اختبار مخلوط</h1>
         {round ? (

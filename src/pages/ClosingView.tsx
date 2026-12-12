@@ -32,7 +32,7 @@ export function ClosingView() {
         </header>
         {!isUnlocked(CLOSING, passed) ? (
           <p>
-            <span aria-hidden="true">🔒 </span>الختام مقفل، ويُفتح باعتماد المحطة 6. ملف المدير والمطبخ مفتوحان دائمًا:{' '}
+            <span aria-hidden="true">🔒 </span>الختام مقفل، ويُفتح باعتماد المحطة 6. ملف المدير وقاعة التدريب مفتوحان دائمًا:{' '}
             <Link to="/manager/2#s-2-11">دورة BPM في ملف المدير</Link>.
           </p>
         ) : (

@@ -17,7 +17,7 @@ export function Night() {
   const [round, setRound] = useState<Item[] | null>(null)
   const [n, setN] = useState(0)
   useEffect(() => {
-    document.title = 'ليلة الاختبار · المطبخ'
+    document.title = 'ليلة الاختبار · قاعة التدريب'
   }, [])
 
   const remaining = Object.keys(deck).flatMap((id) => byId.get(id) ?? [])
@@ -39,7 +39,7 @@ export function Night() {
       <Topbar />
       <main className="page">
         <p className="crumb">
-          <Link to="/kitchen">المطبخ</Link>
+          <Link to="/kitchen">قاعة التدريب</Link>
         </p>
         <h1 className="page-h">ليلة الاختبار</h1>
         <div className="chips" role="tablist">

@@ -10,14 +10,14 @@ export function CasesList() {
   const ch = Number(params.get('ch')) || null
   const list = ch ? cases.filter((c) => c.parts.some((p) => p.ch === ch)) : cases
   useEffect(() => {
-    document.title = 'قضايا المقهى · المطبخ'
+    document.title = 'قضايا المقهى · قاعة التدريب'
   }, [])
   return (
     <>
       <Topbar />
       <main className="page">
         <p className="crumb">
-          <Link to="/kitchen">المطبخ</Link>
+          <Link to="/kitchen">قاعة التدريب</Link>
         </p>
         <h1 className="page-h">قضايا المقهى</h1>
         <p className="muted">موقف واحد من المقهى، وأسئلته من فصول مختلفة. المقهى للتوضيح فقط، والمعتمد ما في ملف المدير.</p>
@@ -67,7 +67,7 @@ export function CasePlay() {
       <Topbar />
       <main className="page">
         <p className="crumb">
-          <Link to="/kitchen">المطبخ</Link> · <Link to="/kitchen/cases">قضايا المقهى</Link>
+          <Link to="/kitchen">قاعة التدريب</Link> · <Link to="/kitchen/cases">قضايا المقهى</Link>
         </p>
         <h1 className="page-h">{c.title}</h1>
         <CaseStory caseId={c.id} withTitle={false} />

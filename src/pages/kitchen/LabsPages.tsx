@@ -5,14 +5,14 @@ import { getLab, labs } from '../../labs/registry'
 
 export function LabsList() {
   useEffect(() => {
-    document.title = 'المعامل · المطبخ'
+    document.title = 'المعامل · قاعة التدريب'
   }, [])
   return (
     <>
       <Topbar />
       <main className="page">
         <p className="crumb">
-          <Link to="/kitchen">المطبخ</Link>
+          <Link to="/kitchen">قاعة التدريب</Link>
         </p>
         <h1 className="page-h">المعامل</h1>
         <p className="muted">تفاعل يُفهِم: مهمة صغيرة، ثم تصحيح فوري، ثم اسم الفكرة في المنهج. وكل معمل موجود أيضًا داخل محطته في الرحلة.</p>
@@ -54,7 +54,7 @@ export function LabPage() {
       <Topbar />
       <main className="page">
         <p className="crumb">
-          <Link to="/kitchen">المطبخ</Link> · <Link to="/kitchen/labs">المعامل</Link>
+          <Link to="/kitchen">قاعة التدريب</Link> · <Link to="/kitchen/labs">المعامل</Link>
         </p>
         <h1 className="page-h">{lab.title}</h1>
         <section className="lab" aria-label={lab.title}>

@@ -239,7 +239,7 @@ function GateResult({ n, results, retry }: { n: number; results: { q: Item; ok: 
           <p className={`verdict is-ok`}>✓ اعتمدت رغد المحطة {n}.</p>
           <div className="actions">
             <Link to={`/kitchen/cases?ch=${n}`} className="btn">
-              قضايا الفصل في المطبخ
+              قضايا الفصل في قاعة التدريب
             </Link>
             <Link to={`/station/${n + 1}`} className="btn-text">
               {n < 6 ? 'المحطة التالية' : 'إلى الختام'} ←
@@ -337,7 +337,7 @@ export function StationPage() {
         </header>
         {locked ? (
           <p>
-            <span aria-hidden="true">🔒 </span>هذه المحطة مقفلة، وتُفتح باعتماد المحطة {n - 1}. ملف المدير والمطبخ مفتوحان دائمًا:{' '}
+            <span aria-hidden="true">🔒 </span>هذه المحطة مقفلة، وتُفتح باعتماد المحطة {n - 1}. ملف المدير وقاعة التدريب مفتوحان دائمًا:{' '}
             <Link to={`/manager/${n}`}>الفصل {n} في ملف المدير</Link>.
           </p>
         ) : (

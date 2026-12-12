@@ -19,7 +19,7 @@ export function Mistakes() {
   const [round, setRound] = useState<Item[] | null>(null)
   const [n, setN] = useState(0)
   useEffect(() => {
-    document.title = 'أخطائي · المطبخ'
+    document.title = 'أخطائي · قاعة التدريب'
   }, [])
 
   const ids = Object.keys(deck).filter((id) => byId.has(id))
@@ -34,7 +34,7 @@ export function Mistakes() {
       <Topbar />
       <main className="page">
         <p className="crumb">
-          <Link to="/kitchen">المطبخ</Link>
+          <Link to="/kitchen">قاعة التدريب</Link>
         </p>
         <h1 className="page-h">أخطائي</h1>
         <p className="muted">

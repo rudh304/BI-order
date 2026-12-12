@@ -14,7 +14,7 @@ export function KitchenHub() {
   const due = dueIds(deck, dayNumber()).length
   const inDeck = Object.keys(deck).length
   useEffect(() => {
-    document.title = 'المطبخ · طلبٌ واحد'
+    document.title = 'قاعة التدريب · طلبٌ واحد'
   }, [])
 
   const corners = [
@@ -38,8 +38,8 @@ export function KitchenHub() {
       <main className="page">
         <header className="index-head">
           <p className="brand">طلبٌ واحد</p>
-          <h1>المطبخ</h1>
-          <p className="muted">غرفة التدريب. مفتوحة دائمًا لكل الفصول.</p>
+          <h1>قاعة التدريب</h1>
+          <p className="muted">اختبارات وتدريب لكل الفصول، مفتوحة دائمًا.</p>
           <p className="quick-note">
             تريدين مراجعة سريعة؟ ابدئي <Link to="/kitchen/mixed">بالاختبار المخلوط</Link> أو{' '}
             <Link to="/kitchen/night">ليلة الاختبار</Link>.

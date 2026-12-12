@@ -12,7 +12,7 @@ export function Cards() {
   const [pos, setPos] = useState(0)
   const [flipped, setFlipped] = useState(false)
   useEffect(() => {
-    document.title = 'بطاقات المراجعة · المطبخ'
+    document.title = 'بطاقات المراجعة · قاعة التدريب'
   }, [])
 
   const deck = useMemo(() => order.map((i) => cards[i]).filter((c) => ch === null || c.sec.ch === ch), [order, ch])
@@ -27,7 +27,7 @@ export function Cards() {
       <Topbar />
       <main className="page">
         <p className="crumb">
-          <Link to="/kitchen">المطبخ</Link>
+          <Link to="/kitchen">قاعة التدريب</Link>
         </p>
         <h1 className="page-h">بطاقات المراجعة</h1>
         <p className="muted">من جداول المصطلحات والتعريفات في ملف المدير، بنصها.</p>

@@ -3,7 +3,7 @@
 // فيولّد src/data/icons.tsx خفيفًا بدل استيراد المكتبة بأوزانها الستة.
 import type { Chapter } from './types'
 
-// أيقونات الواجهة (المحطات، وأركان المطبخ، والفخ، والرابط)
+// أيقونات الواجهة (المحطات، وأركان قاعة التدريب، والفخ، والرابط)
 export const UI_ICONS = {
   stations: ['Coffee', 'Moon', 'ChartBar', 'MagnifyingGlass', 'ChatsCircle', 'Signpost', 'Trophy'],
   corners: {

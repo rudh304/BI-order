@@ -154,7 +154,7 @@ function TreeList({ b }: { b: ListBlock }) {
   )
 }
 
-// [فخ]: عنوان «لا تخلطي» بلون التنبيه ثم النص، بلا صندوق. يُستخدم في المطبخ أيضًا
+// [فخ]: عنوان «لا تخلطي» بلون التنبيه ثم النص، بلا صندوق. يُستخدم في قاعة التدريب أيضًا
 export function TrapText({ text }: { text: string }) {
   return (
     <aside className="trap" aria-label="لا تخلطي">
